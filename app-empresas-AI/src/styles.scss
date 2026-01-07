@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --primary: #ED145B;
+  --bg: #151819;
+  --accent: #ACC1CC;
+}
+
+body{
+  font-family: 'Inter', sans-serif;
+  background: #f8f9fa;
+  color: #151819;
+}
+
+.navbar-brand .sr{
+  color: var(--primary);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.card{
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.myButton{
+  background-color: var(--primary);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 16px;
+  transition: all .25s ease;
+  border: none;
+}
+.myButton:hover{
+  background-color: #151819;
+  color: var(--primary);
+}

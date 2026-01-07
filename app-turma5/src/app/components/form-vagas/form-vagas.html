@@ -1,0 +1,73 @@
+<div>
+    <h1>{{ criaVaga.id ? 'Editar Vaga' : 'Criar Vaga' }}</h1>
+    <br>
+
+    <label for="titulo"><strong>
+        Nome Vaga:  
+        <input type="text" [(ngModel)]="criaVaga.titulo" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="motivo"><strong>
+        Motivo Vaga:  
+        <input type="text" [(ngModel)]="criaVaga.motivo" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="requisitos"><strong>
+        Requisitos:  
+        <input type="text" [(ngModel)]="criaVaga.requisitos" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="quantidade"><strong>Quantidade:  </strong></label>
+    <select name="" id="quantidade" [(ngModel)]="criaVaga.quantidade">
+            <option [value]="1">1</option>
+            <option [value]="2">2</option>
+            <option [value]="3">3</option>
+            <option [value]="4">4</option>
+            <option [value]="5">5</option>
+
+    </select>
+    <br>
+    <br>
+
+    <label for="aprovacao"><strong>Aprovação:  </strong></label>
+    <select name="" id="aprovacao" [(ngModel)]="criaVaga.aprovacao">
+            <option [value]="criaVaga.aprovacao">Pendente</option>
+            <option [value]="criaVaga.aprovacao">Aprovado</option>
+            <option [value]="criaVaga.aprovacao">Reprovado</option>
+    </select>
+    <br>
+    <br>
+
+    <label for="gestorId"><strong>Gestor:  </strong></label>
+    <select name="" id="gestorId" [(ngModel)]="criaVaga.gestorId">
+            <option value="">Selecione um Grestor</option>
+            @for (g of gestores(); track $index){
+            <option [value]="g.id">{{g.nome}}</option>
+            }
+    </select>
+    <br>
+    <br>
+
+    <label for="dataSolicitacao"><strong>
+        Data Solicitação:  
+        <input type="date" [(ngModel)]="criaVaga.dataSolicitacao" /></strong>
+    </label>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+
+    <button type="button" class="myButton" (click)="salvarVaga()">
+        {{ criaVaga.id ? 'Salvar Alterações' : 'Criar' }}
+    </button>
+
+    <br>
+    <br>
+</div>

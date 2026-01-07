@@ -1,0 +1,80 @@
+
+> app-empresas@0.0.0 start
+> ng serve
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+Application bundle generation failed. [2.025 seconds] - 2025-11-12T16:33:53.632Z
+
+X [ERROR] NG6007: The Component 'AppComponent' is declared by more than one NgModule. [plugin angular-compiler]
+
+    src/app/app.component.ts:7:13:
+      7 │ export class AppComponent {
+        ╵              ~~~~~~~~~~~~
+
+  'AppComponent' is listed in the declarations of the NgModule 'AppModule'.
+
+    src/app/app.module.ts:8:4:
+      8 │     AppComponent,
+        ╵     ~~~~~~~~~~~~
+
+  'AppComponent' is listed in the declarations of the NgModule 'AppModule'.
+
+    src/app/main.ts:14:4:
+      14 │     AppComponent,
+         ╵     ~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'typeof AppRoutingModule' is not assignable to parameter of type 'Routes'.
+  Type 'typeof AppRoutingModule' is missing the following properties from type 'Route[]': pop, push, concat, join, and 28 more. [plugin angular-compiler]
+
+    src/app/app.config.ts:10:18:
+      10 │     provideRouter(AppRoutingModule)
+         ╵                   ~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG6008: Component AppComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead? [plugin angular-compiler]
+
+    src/app/app.module.ts:8:4:
+      8 │     AppComponent,
+        ╵     ~~~~~~~~~~~~
+
+
+X [ERROR] NG6008: Component AppComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead? [plugin angular-compiler]
+
+    src/app/main.ts:14:4:
+      14 │     AppComponent,
+         ╵     ~~~~~~~~~~~~
+
+
+X [ERROR] NG6008: Component ListaFuncionariosComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead? [plugin angular-compiler]
+
+    src/app/main.ts:15:4:
+      15 │     ListaFuncionariosComponent,
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG6008: Component ListaDepartamentosComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead? [plugin angular-compiler]
+
+    src/app/main.ts:16:4:
+      16 │     ListaDepartamentosComponent
+         ╵     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2307: Cannot find module './app' or its corresponding type declarations. [plugin angular-compiler]
+
+    src/main.ts:3:29:
+      3 │ import { AppComponent } from './app';
+        ╵                              ~~~~~~~
+
+
+X [ERROR] Could not resolve "./app"
+
+    src/main.ts:2:29:
+      2 │ import { AppComponent } from './app';
+        ╵                              ~~~~~~~
+
+
+Watch mode enabled. Watching for file changes...
+Deseja finalizar o arquivo em lotes (S/N)? 
+^C

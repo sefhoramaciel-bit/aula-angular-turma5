@@ -1,0 +1,25 @@
+<div class="app-card">
+    <h1>{{ criaEditaDepartamento.id ? 'Editar Departamento' : 'Criar Departamento' }}</h1>
+    <br>
+
+    <label for="nome"><strong>
+        Nome Departamento:  
+        <input type="text" [(ngModel)]="criaEditaDepartamento.nome" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="local"><strong>
+        Local Departamento:  
+        <input type="text" [(ngModel)]="criaEditaDepartamento.local" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <button mat-button style="color: var(--dark); background-color: var(--primary);" (click)="salvarDepartamento()"><mat-icon>save</mat-icon>
+        {{ criaEditaDepartamento.id ? 'Salvar Alterações' : 'Criar' }}
+    </button>
+
+    <br>
+    <br>
+</div>

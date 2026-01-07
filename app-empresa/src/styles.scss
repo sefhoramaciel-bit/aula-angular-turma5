@@ -1,0 +1,272 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+// 2. Defina o tema (Você pode usar um tema padrão ou criar um customizado)
+@include mat.core();
+
+
+// body {
+//   // Default the application to a light color theme. This can be changed to
+//   // `dark` to enable the dark color theme, or to `light dark` to defer to the
+//   // user's system settings.
+//   color-scheme: light;
+
+//   // Set a default background, font and text colors for the application using
+//   // Angular Material's system-level CSS variables. Learn more about these
+//   // variables at https://material.angular.dev/guide/system-variables
+//   background-color: var(--mat-sys-surface);
+//   color: var(--mat-sys-on-surface);
+//   font: var(--mat-sys-body-medium);
+
+//   // Reset the user agent margin.
+//   margin: 0;
+// }
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+
+
+// 3. Suas Variáveis CSS Personalizadas
+:root {
+  --primary: #ED145B;       
+  --dark: #151819;          
+  --background-dark: #080A0B; // Cor para Cards/Tabelas
+  --light: #FFFFFF;         // Cor principal para fontes/texto
+
+  // Background da Aplicação (Corpo da página)
+  --app-bg: #1f0016;
+  --app-bg-radial: radial-gradient(circle, rgba(31, 0, 22, 1) 0%, rgba(194, 54, 145, 0.2) 50%, rgba(31, 0, 22, 1) 100%);
+  
+  --font-family-sans: "Poppins", "Inter", sans-serif;
+}
+
+// 4. Estilo do Body (Background e Fonte)
+body {
+  // Configuração do Background (aonde fica a tabela)
+  background-color: var(--app-bg);
+  background-image: var(--app-bg-radial);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  
+  // ✅ CORREÇÃO DA FONTE: Define a cor do texto principal como branco
+  color: var(--light); 
+  font-family: var(--font-family-sans);
+}
+
+// 5. Estilização Global de Botões (Arredondamento, Sombra e Hover)
+.mat-mdc-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button {
+  border-radius: 9999px !important; 
+  padding: 0 24px !important;
+  font-weight: 600;
+  transition: all 0.3s ease; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  background: #fafafa;
+}
+
+// Hover e Animações
+.mat-mdc-button:hover,
+.mat-mdc-unelevated-button:hover,
+.mat-mdc-raised-button:hover {
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6), 0 0 10px var(--primary); 
+}
+
+/* 6. Estilo de Card/Container da Tabela */
+.app-card {
+  background-color: var(--background-dark); // Fundo para a tabela
+  border-radius: 16px; 
+  padding: 24px;
+  margin: 20px auto; // Centraliza e dá margem
+  max-width: 1200px; // Limite de largura para layout limpo
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var (--light);
+}
+
+.app-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 15px rgba(237, 20, 91, 0.3);
+}
+
+// 7. Estilização da Tabela (Hover, Cores de Fonte)
+.mat-mdc-table {
+  width: 100%;
+  background: var(--background-dark); 
+  color: var(--light); // ✅ Cor de Fonte: Branco
+  border-radius: 8px;
+
+  .mat-mdc-header-cell {
+    background-color: var(--dark);
+    color: var(--primary); // Cor da Fonte do Cabeçalho: Pink
+    font-weight: 700;
+  }
+  
+  .mat-mdc-row {
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .mat-mdc-row:hover {
+    background-color: rgba(237, 20, 91, 0.1); // ✅ Hover na Linha: Efeito Pink Sutil
+  }
+}
+
+*{ box-sizing: border-box; }
+html,body,#root,app-root{ height:100%; }
+body{
+  margin:0;
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, #ffffff 100%);
+  color: var(--primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* header / nav */
+header nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  background: linear-gradient(90deg,var(--surface), #fafafa);
+  box-shadow: var(--elevation);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+// header .logo{
+//   display: inline-flex;
+//   align-items: center;
+//   gap: 12px;
+//   padding: 6px 10px;
+//   border-radius: 10px;
+//   background: linear-gradient(90deg, rgba(237,20,91,0.06), rgba(172,193,204,0.02));
+//   box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+// }
+header .logo .logo-img{
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+// header .logo .logo-text{
+//   color: var(--primary);
+//   font-weight: 800;
+//   font-size: 1rem;
+//   display: none; /* deixar hidden se só quiser a imagem; trocar para block se quiser texto também */
+// }
+header nav ul{
+  list-style:none;
+  display:flex;
+  gap:12px;
+  margin:0;
+  padding:0;
+}
+header nav ul li{
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  color: #fafafa;
+  transition: all .15s ease;
+  font-weight:600;
+}
+header nav ul li:hover{ background: rgba(237,20,91,0.06); color: var(--primary); transform: translateY(-1px); }
+header nav ul li.ativo{ background: var(--primary); color:#fff; box-shadow: 0 2px 8px rgba(237,20,91,0.18); }
+
+/* container / card */
+.container{
+  max-width:1100px;
+  margin:28px auto;
+  padding:20px;
+}
+.card{
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--elevation);
+  padding:18px;
+}
+
+/* Buttons */
+// .myButton{
+//   background: linear-gradient(180deg,var(--primary), #c40f45);
+//   color: #fff;
+//   border: none;
+//   padding:8px 14px;
+//   border-radius: 6px;
+//   cursor: pointer;
+//   font-weight:600;
+//   transition: transform .12s ease, box-shadow .12s ease;
+// }
+// .myButton:hover{ transform: translateY(-2px); box-shadow: 0 6px 18px rgba(237,20,91,0.18); }
+// .myButton.secondary{
+//   background: transparent;
+//   color: var(--primary);
+//   border: 1px solid rgba(237,20,91,0.12);
+// }
+
+/* Table */
+table{
+  width:100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+thead th{
+  text-align:left;
+  padding:12px 10px;
+  font-size:0.85rem;
+  color: var(--light);
+  border-bottom: 1px solid whitesmoke;
+}
+tbody td{
+  padding:12px 10px;
+  border-bottom: 1px solid whitesmoke;
+  vertical-align: middle;
+}
+tbody tr:hover{ background: rgba(1,1,1,0.02); }
+
+/* Form controls */
+input[type="text"], select {
+  padding:8px 10px;
+  border-radius:6px;
+  border:1px solid rgba(0,0,0,0.08);
+  outline:none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+  min-width:250px;
+}
+input[type="text"]:focus, select:focus{
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(237,20,91,0.08);
+}
+
+/* helpers */
+.h1{
+  color: var(--font-primary);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.small-muted{ color: rgba(0,0,0,0.45); font-size:0.9rem; }
+
+/* responsive */
+@media (max-width:800px){
+  header nav{ flex-direction:column; gap:8px; align-items:flex-start; }
+  .container{ padding:12px; }
+  table, thead, tbody, tr, td, th{ display:block; }
+  thead{ display:none; }
+  tbody tr{ margin-bottom:12px; border-radius:8px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); padding:12px; background:#fff; }
+  tbody td{ display:flex; justify-content:space-between; padding:6px 0; }
+}
+// html, body { height: 100%; }
+// body { margin: 0; font-family: Roboto, sans-serif; }
+
+// html, body { height: 100%; }
+// body { margin: 0; font-family: Roboto, sans-serif; }

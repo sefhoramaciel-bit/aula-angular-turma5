@@ -1,0 +1,45 @@
+<div class="app-card">
+    <h1>{{ criaEditaFuncionario.id ? 'Editar Funcionário' : 'Criar Funcionário' }}</h1>
+    <br>
+
+    <label for="nome"><strong>
+        Nome Funcionário:  
+        <input type="text" [(ngModel)]="criaEditaFuncionario.nome" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="cargo"><strong>
+        Cargo Funcionário:  
+        <input type="text" [(ngModel)]="criaEditaFuncionario.cargo" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="salario"><strong>
+        Salário Funcionário:  
+        <input type="text" [(ngModel)]="criaEditaFuncionario.salario" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="departamentoId"><strong>Departamento Funcionário:  </strong></label>
+    <select name="departamentoId" id="departamentoId" [(ngModel)]="criaEditaFuncionario.departamentoId">
+            <option value="">Selecione um Departamento</option>
+            @for (dpto of ModelDepartamento(); track $index){
+            <option [value]="dpto.id">{{dpto.nome}}</option>
+            }
+    </select>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+
+    <button mat-button style="color: var(--dark); background-color: var(--primary);" (click)="salvarFuncionario()"><mat-icon>save</mat-icon>
+        {{ criaEditaFuncionario.id ? 'Salvar Alterações' : 'Criar' }}
+    </button>
+
+    <br>
+    <br>
+</div>

@@ -1,0 +1,83 @@
+  <div>
+  <br>
+    <br>
+    <h1 style="color: var(--dark);">
+        Tabela Funcionários
+    </h1> 
+    <br>
+    <br>
+
+    <button mat-raised-button style="color: var(--primary); background: var(--dark);" routerLink="/form-funcionarios/novoFuncionario"><mat-icon>add</mat-icon><strong>
+        Criar Novo Funcionário
+    </strong></button>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+    <div class="app-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        ID
+                    </th>
+                    <th>
+                        NOME
+                    </th>
+                    <th>
+                        CARGO
+                    </th>
+                    <th>
+                        SALÁRIO
+                    </th>
+                    <th>
+                        DEPARTAMENTO
+                    </th>
+                    <th colspan="5">
+                        AÇÕES
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+
+            @for (funcionario of ModelFuncionario(); track $index) {
+                <tr>
+                    <td>
+                        {{funcionario.id}}
+                    </td>
+                    <td>
+                        {{funcionario.nome}}
+                    </td>
+                    <td>
+                        {{funcionario.cargo}}
+                    </td>
+                    <td>
+                        {{funcionario.salario}}
+                    </td>
+                @for (dpto of ModelDepartamento(); track $index) {
+                    @if (funcionario.departamentoId == dpto.id){
+                    <td>
+                        {{dpto.nome}}
+                    </td>
+                    }
+                }
+                    <td>
+                        <button style="color: whitesmoke; font-size: 20px;" mat-icon-button color="primary" routerLink="/form-funcionarios/{{funcionario.id}}">
+                            Editar
+                        <mat-icon>edit</mat-icon></button>
+                    </td>
+                    <td>
+                        <button mat-icon-button style="color: whitesmoke; font-size: 20px;" (click)="deletarFuncionario(funcionario.id)">
+                            Deletar
+                        <mat-icon>delete</mat-icon></button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+<br>
+<br>
+</div>

@@ -1,0 +1,28 @@
+<div class="card p-3">
+  <h4>{{ isEdit ? 'Editar Funcionário' : 'Criar Funcionário' }}</h4>
+
+  <div class="mb-3">
+    <label>Nome</label>
+    <input class="form-control" [(ngModel)]="model.nome" />
+  </div>
+
+  <div class="mb-3">
+    <label>Cargo</label>
+    <input class="form-control" [(ngModel)]="model.cargo" />
+  </div>
+
+  <div class="mb-3">
+    <label>Salário</label>
+    <input class="form-control" type="number" [(ngModel)]="model.salario" />
+  </div>
+
+  <div class="mb-3">
+    <label>Departamento</label>
+    <select class="form-select" [(ngModel)]="model.departamentoId">
+      <option value="">Selecione</option>
+      <option *ngFor="let d of departamentos" [value]="d.id">{{d.nome}}</option>
+    </select>
+  </div>
+
+  <button class="myButton" (click)="salvar()">{{ isEdit ? 'Salvar Alterações' : 'Criar' }}</button>
+</div>

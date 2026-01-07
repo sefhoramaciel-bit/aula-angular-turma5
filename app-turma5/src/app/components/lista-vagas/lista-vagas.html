@@ -1,0 +1,170 @@
+<h1>
+    Lista Vagas
+</h1>
+
+<p><br>
+   Contador: {{ contador() }}
+</p>
+<br>
+<button type="button" class="myButton" (click)="add()">
+    Adicionar
+</button>
+<br>
+<br>
+<div>
+    <!-- @if(nomes.length != 0){
+    <ul>
+        @for(nome of nomes; track $index){
+            <li>{{nome}} - {{$index}}</li>
+        }
+    </ul>
+    } @else {
+        <h4>Sem itens</h4>
+    } -->
+
+    <!-- @if (pessoas.length > 0) {
+        @for (pessoa of pessoas; track $index) {
+    <ul>
+            <li>{{pessoa.nome}}</li>
+            <li>{{pessoa.email}}</li>
+            <li>{{pessoa.telefone}}</li>
+            <li>{{pessoa.idade}}</li>
+            <li>{{pessoa.cidade}}</li>
+            <li>{{pessoa.estado}}</li>
+    </ul>
+        }
+
+    } -->
+    <br>
+    <div>
+        <button type="button" class="myButton" (click)="carregarPedidos()">
+            Chamada
+        </button>
+    </div>
+
+    <br>
+    <!-- <div>
+        {{pedidoVagas()}} 
+        @if (pedidoVagas().length > 0) {
+        @for (vagas of pedidoVagas(); track $index) {
+            <ul>
+                    <li>{{vagas.id}}</li>
+                    <li>{{vagas.titulo}}</li>
+                    <li>{{vagas.motivo}}</li>
+                    <li>{{vagas.requisitos}}</li>
+                    <li>{{vagas.quantidade}}</li>
+                    <li>{{vagas.aprovacao}}</li>
+                    <li>{{vagas.gestorId}}</li>
+                    <li>{{vagas.dataSolicitacao}}</li>
+            </ul>
+
+            }
+
+        }
+    </div> -->
+
+    <p></p>
+    <p></p>
+    <br>
+    <br>
+    <h1>
+        Tabela Vagas
+    </h1> 
+    <br>
+    <br>
+
+    <button type="button" class="myButton" routerLink="/form-vaga/novaVaga">
+        Criar Nova Vaga
+    </button>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        ID
+                    </th>
+                    <th>
+                        TÍTULO
+                    </th>
+                    <th>
+                        MOTIVO
+                    </th>
+                    <th>
+                        REQUISITOS
+                    </th>
+                    <th>
+                        QUANTIDADE
+                    </th>
+                    <th>
+                        APROVAÇÃO
+                    </th>
+                    <th>
+                        GESTOR
+                    </th>
+                    <th>
+                        DATA
+                    </th>
+                    <th colspan="5">
+                        AÇÕES
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+
+            @for (pedido of pedidoVagas(); track $index) {
+                <tr>
+                    <td>
+                        {{pedido.id}}
+                    </td>
+                    <td>
+                        {{pedido.titulo}}
+                    </td>
+                    <td>
+                        {{pedido.motivo}}
+                    </td>
+                    <td>
+                        @for(req of pedido.requisitos; track $index){
+                            <p>{{req}}</p>
+                        }                                
+                    </td>
+                    <td>
+                        {{pedido.quantidade}}
+                    </td>
+                    <td [class]="voltaClasseStatus(pedido.aprovacao)">
+                        {{pedido.aprovacao}}
+                    </td>
+                    
+                @for (gestors of gestor(); track $index) {
+                    @if (pedido.gestorId == gestors.id){
+                    <td>
+                        {{gestors.nome}}
+                    </td>
+                    }
+                }
+                    <td>
+                        {{converteData(pedido.dataSolicitacao)}}
+                    </td>
+                    <td>
+                        <button type="button" class="myButton" routerLink="/form-vaga/{{pedido.id}}">
+                            Editar
+                        </button>
+                    </td>
+                    <td>
+                        <button type="button" class="myButton" (click)="deletarVagas(pedido.id)">
+                            Deletar
+                        </button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+<br>
+<br>
+</div>

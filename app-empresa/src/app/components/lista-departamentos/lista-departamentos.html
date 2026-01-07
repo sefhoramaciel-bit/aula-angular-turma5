@@ -1,0 +1,67 @@
+   <br>
+    <br>
+    <h1 style="color: var(--dark);">
+        Tabela Departamentos
+    </h1> 
+    <br>
+    <br>
+
+    <button mat-raised-button style="color: var(--primary); background: var(--dark);"  routerLink="/form-departamentos/novoDepartamento"><mat-icon>add</mat-icon><strong>
+        Criar Novo Departamento
+    </strong></button>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+    <div class="app-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        ID
+                    </th>
+                    <th>
+                        NOME
+                    </th>
+                    <th>
+                        LOCAL
+                    </th>
+                    <th colspan="5">
+                        AÇÕES
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            @for (dpto of ModelDepartamento(); track $index) {
+                <tr>
+                    <td>
+                        {{dpto.id}}
+                    </td>
+                    <td>
+                        {{dpto.nome}}
+                    </td>
+                    <td>
+                        {{dpto.local}}
+                    </td>
+                    <td>
+                        <button style="color: whitesmoke; font-size: 20px;" mat-icon-button color="primary" routerLink="/form-departamentos/{{dpto.id}}">
+                            Editar
+                        <mat-icon>edit</mat-icon></button>
+                    </td>
+                    <td>
+                        <button mat-icon-button style="color: whitesmoke; font-size: 20px;" (click)="deletarDepartamentos(dpto.id)">
+                            Deletar
+                        <mat-icon>delete</mat-icon></button>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+<br>
+<br>
+

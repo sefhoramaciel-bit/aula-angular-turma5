@@ -1,0 +1,74 @@
+<p><strong>Input</strong></p>
+
+<br>
+<input type="text" [(ngModel)]="nomeDepartamento" />
+
+<br>
+<br>
+<p>
+    {{nomeDepartamento}}
+</p>
+
+<br>
+<button type="button" class="myButton" (click)="mudaNome()">
+    Teste
+</button>
+
+<br>
+<br>
+
+    <h1>
+        Tabela Departamentos
+    </h1>
+    <br> 
+       
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        ID
+                    </th>
+                    <th>
+                        DEPARTAMENTO
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+
+            @for (departamento of departamentos(); track $index) {
+                <tr>
+                    <td>
+                        {{departamento.id}}
+                    </td>
+                    <td>
+                        {{departamento.departamento}}
+                    </td>
+
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <br>
+    <br>
+
+<div>
+    <h1>Criar Departamento</h1>
+    <br>
+
+    <label for=""><strong>
+        Nome Departamento:  
+        <input type="text" [(ngModel)]="nomeCategoria" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <button type="button" class="myButton" (click)="criarDepartamento()">
+        Criar
+    </button>
+</div>
+
+<br>
+<br>

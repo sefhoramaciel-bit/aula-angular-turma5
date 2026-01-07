@@ -1,1 +1,64 @@
 /* You can add global styles to this file, and also import other style files */
+*{
+    margin: 0;
+}
+
+h1{
+    color: #ED145B;
+}
+
+body{
+    background-color: black;
+    color: #7D8E93;
+}
+
+table{
+    border-collapse: collapse;
+    width: 100%;
+
+    tr{
+        border-bottom: 1px solid whitesmoke;
+        padding: 5px 2px;
+
+        th{
+            color: #ED145B;
+        }
+
+        th,
+        td{
+            text-align: center;
+            padding: 5px;
+            font-size: 14px;
+        }
+        
+        th:not(:last-child),
+        td:not(:last-child){
+            border-right: 1px solid whitesmoke;
+        }
+    }
+}
+
+.myButton {
+	box-shadow: 0px 10px 14px -7px #ED145B;
+	background:linear-gradient(to bottom, #ED145B 5%, #ED145B 100%);
+	background-color:#ED145B;
+	border-radius:28px;
+	border:1px solid #ED145B;
+	display:inline-block;
+	cursor:pointer;
+	color:whitesmoke;
+	// font-family:Arial;
+	font-size:13px;
+	font-weight:bold;
+	padding:16px 31px;
+	text-decoration:none;
+	text-shadow:0px 1px 0px #ED145B;
+}
+.myButton:hover {
+	background:linear-gradient(to bottom, #ED145B 5%, #ED145B 100%);
+	background-color:#ED145B;
+}
+.myButton:active {
+	position:relative;
+	top:1px;
+}

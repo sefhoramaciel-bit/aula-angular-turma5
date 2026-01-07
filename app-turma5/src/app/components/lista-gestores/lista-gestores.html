@@ -1,0 +1,136 @@
+<h1>
+    Lista Gestores
+</h1>
+<br>
+    <div>
+        @if (gestores().length > 0) {
+        @for (gestor of gestores(); track $index) {
+
+            <ul>
+                    <li><strong>id: </strong>{{gestor.id}}</li>
+                    <li><strong>Nome: </strong>{{gestor.nome}}</li>
+                    <li><strong>E-mail: </strong>{{gestor.email}}</li>
+                    <li><strong>Cargo: </strong>{{gestor.cargo}}</li>
+                    <!-- <li><strong>Departamento: </strong>{{gestor.departamentoId}}</li> -->
+                    @for (departamentos of departamento(); track $index) {
+                        @if (gestor.departamentoId == departamentos.id){
+                        <li><strong>Departamento: </strong>{{departamentos.departamento}}</li>
+                        }
+                    }
+            </ul>
+            <br>
+            }
+
+        }
+
+    </div>
+<br>
+
+<h1>
+    Tabela Gestores
+</h1>
+<br>    
+<div>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    ID
+                </th>
+                <th>
+                    NOME
+                </th>
+                <th>
+                    E-MAIL
+                </th>
+                <th>
+                    CARGO
+                </th>
+                <th>
+                    DEPARTAMENTO
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+
+        @for (gestor of gestores(); track $index) {
+            <tr>
+                <td>
+                    {{gestor.id}}
+                </td>
+                <td>
+                    {{gestor.nome}}
+                </td>
+                <td>
+                    {{gestor.email}}
+                </td>
+                <td>
+                    {{gestor.cargo}}
+                </td>
+            @for (departamentos of departamento(); track $index) {
+                @if (gestor.departamentoId == departamentos.id){
+                <td>
+                    {{departamentos.departamento}}
+                </td>
+                }
+            }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<br>
+<br>
+
+<div>
+    <h1>Criar Gestor</h1>
+    <br>
+
+    <label for="nome"><strong>
+        Nome Gestor:  
+        <input type="text" [(ngModel)]="objParaEnviar.nome" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="email"><strong>
+        E-mail Gestor:  
+        <input type="text" [(ngModel)]="objParaEnviar.email" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <label for="cargo"><strong>
+        Cargo Gestor:  
+        <input type="text" [(ngModel)]="objParaEnviar.cargo" /></strong>
+    </label>
+    <br>
+    <br>
+
+    <!-- <label for="departamentoId"><strong>
+        Departamento ID:  
+        <input type="text" [(ngModel)]="objParaEnviar.departamentoId" /></strong>
+    </label> -->
+
+    <label for="departamentoId">Departamento:  </label>
+    <select name="" id="departamentoId" [(ngModel)]="objParaEnviar.departamentoId">
+        @for (dptos of departamento(); track $index){
+            <option [value]="dptos.id">{{dptos.departamento}}</option>
+        }
+    </select>
+    <br>
+    <br>
+
+
+    <button type="button" class="myButton" (click)="criarGestor()">
+        Criar
+    </button>
+
+    <br>
+    <br>
+</div>
+
+<br>
+<br>
+

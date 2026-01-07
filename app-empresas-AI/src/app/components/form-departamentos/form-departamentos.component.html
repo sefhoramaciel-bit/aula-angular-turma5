@@ -1,0 +1,8 @@
+<div class="card p-3">
+  <h4>{{ isEdit ? 'Editar Departamento' : 'Criar Departamento' }}</h4>
+
+  <div class="mb-3"><label>Nome</label><input class="form-control" [(ngModel)]="model.nome" /></div>
+  <div class="mb-3"><label>Local</label><input class="form-control" [(ngModel)]="model.local" /></div>
+
+  <button class="myButton" (click)="salvar()">{{ isEdit ? 'Salvar' : 'Criar' }}</button>
+</div>

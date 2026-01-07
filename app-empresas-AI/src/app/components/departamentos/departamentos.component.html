@@ -1,0 +1,19 @@
+<div class="card p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Departamentos</h4>
+    <button class="myButton" (click)="criar()">Criar Novo Departamento</button>
+  </div>
+
+  <table class="table">
+    <thead><tr><th>Nome</th><th>Local</th><th>Ações</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let d of departamentos">
+        <td>{{d.nome}}</td><td>{{d.local}}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editar(d.id)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deletar(d.id)">Deletar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,78 @@
+{
+  "departamentos": [
+    {
+      "id": "abc1",
+      "nome": "Tecnologia",
+      "local": "São Paulo"
+    },
+    {
+      "id": "abc2",
+      "nome": "Recursos Humanos",
+      "local": "Rio de Janeiro"
+    },
+    {
+      "id": "abc3",
+      "nome": "Financeiro",
+      "local": "Belo Horizonte"
+    },
+    {
+      "id": "90ae",
+      "nome": "teste",
+      "local": "testes"
+    },
+    {
+      "id": "744a",
+      "nome": "deu certo",
+      "local": "oto teste"
+    },
+    {
+      "id": "b482",
+      "nome": "teste alert",
+      "local": "São Paulo"
+    }
+  ],
+  "funcionarios": [
+    {
+      "id": "xyz1",
+      "nome": "Ana Martins",
+      "cargo": "Desenvolvedora",
+      "salario": 6000,
+      "departamentoId": "abc1"
+    },
+    {
+      "id": "xyz2",
+      "nome": "Bruno Souza",
+      "cargo": "Analista de RH",
+      "salario": 4200,
+      "departamentoId": "abc2"
+    },
+    {
+      "id": "xyz3",
+      "nome": "Clara Lima",
+      "cargo": "Contadora",
+      "salario": 5000,
+      "departamentoId": "abc3"
+    },
+    {
+      "id": "xyz4",
+      "nome": "Diego Ferreira",
+      "cargo": "Tech Lead",
+      "salario": 8500,
+      "departamentoId": "abc1"
+    },
+    {
+      "id": "9bd7",
+      "nome": "TESTEs",
+      "cargo": "TESTE",
+      "salario": "3000",
+      "departamentoId": "abc2"
+    },
+    {
+      "id": "7afa",
+      "nome": "Att",
+      "cargo": "novo alert",
+      "salario": "1000",
+      "departamentoId": "abc1"
+    }
+  ]
+}
